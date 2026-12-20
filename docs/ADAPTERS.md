@@ -58,8 +58,13 @@ class MyProvider:
     def predict(self, invocation, kind, payload) -> ToolResult: ...
 ```
 
-`proef/adapters/models/openai_compat.py` is the reference — including the
-offline stub mode used by CI (P8). Copy it.
+`proef/adapters/models/openai_compat.py` is the reference — copy it. Its
+offline stub mode (deterministic text when no `base_url` is set) applies only
+to the hand-written workflow path (`proef campaign run`) and the MCP
+`generate_candidates` tool (used by CI, P8). Model-proposed campaigns
+(`proef campaign auto` with `hypothesis_source: agent`) deliberately have no
+stub: launching without a configured model is refused via
+`proef/adapters/models/from_env.py`.
 
 ## BioTool
 
